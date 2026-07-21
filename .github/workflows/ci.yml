@@ -12,19 +12,21 @@ on:
 jobs:
 
   linux:
-    name: "Ubuntu 18.04 + PostgreSQL ${{matrix.PGVER}}"
-    runs-on: ubuntu-18.04
+    name: "Ubuntu + PostgreSQL ${{matrix.PGVER}}"
+    runs-on: ubuntu-latest
     strategy:
       matrix:
-        PGVER: [10, 11, 12, 13]
+        PGVER: [14, 15, 16, 17, 18]
     steps:
       - name: "Checkout"
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
       - name: "InstallDB"
         run: |
           echo "::group::apt-get-update"
-          echo "deb http://apt.postgresql.org/pub/repos/apt/ $(lsb_release -cs)-pgdg main ${{matrix.PGVER}}" \
+          sudo install -d /etc/apt/keyrings
+          curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo gpg --dearmor -o /etc/apt/keyrings/postgresql.gpg
+          echo "deb [signed-by=/etc/apt/keyrings/postgresql.gpg] http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main ${{matrix.PGVER}}" \
           | sudo tee /etc/apt/sources.list.d/pgdg.list
           sudo -nH apt-get -q update
           echo "::endgroup::"
@@ -71,4 +73,3 @@ jobs:
         run: |
           pg_ctl -D data stop
           rm -rf data log /tmp/.s.PGSQL*
-
