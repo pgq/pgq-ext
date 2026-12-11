@@ -43,7 +43,7 @@ begin
 
     return 1;
 end;
-$$ language plpgsql security definer;
+$$ language plpgsql security definer set search_path = pg_catalog, pg_temp;
 
 create or replace function pgq_ext.set_last_tick(
     a_consumer text,
