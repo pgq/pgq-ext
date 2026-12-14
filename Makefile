@@ -16,10 +16,3 @@ dox: cleandox $(SRCS)
 	$(CATSQL) --ndoc structure/upgrade.sql > docs/sql/functions.sql
 	$(NDOC) $(NDOCARGS)
 
-deb:
-	make -f debian/rules genfiles
-	debuild -us -uc -b
-
-debclean:
-	make -f debian/rules debclean
-
