@@ -66,7 +66,7 @@ begin
     end if;
     return res;
 end;
-$$ language plpgsql security definer;
+$$ language plpgsql security definer set search_path = pg_catalog, pg_temp;
 
 create or replace function pgq_ext.set_batch_done(
     a_consumer text, a_batch_id bigint)
@@ -88,7 +88,7 @@ begin
 
     return true;
 end;
-$$ language plpgsql security definer;
+$$ language plpgsql security definer set search_path = pg_catalog, pg_temp;
 
 
 
@@ -106,7 +106,7 @@ begin
        and event_id = a_event_id;
     return found;
 end;
-$$ language plpgsql security definer;
+$$ language plpgsql security definer set search_path = pg_catalog, pg_temp;
 
 create or replace function pgq_ext.set_event_done(
     a_consumer text, a_batch_id bigint, a_event_id bigint)
@@ -150,7 +150,7 @@ begin
 
     return true;
 end;
-$$ language plpgsql security definer;
+$$ language plpgsql security definer set search_path = pg_catalog, pg_temp;
 
 
 
@@ -165,7 +165,7 @@ begin
      where consumer_id = a_consumer;
     return res;
 end;
-$$ language plpgsql security definer;
+$$ language plpgsql security definer set search_path = pg_catalog, pg_temp;
 
 create or replace function pgq_ext.set_last_tick(a_consumer text, a_tick_id bigint)
 returns integer as $$
@@ -185,7 +185,7 @@ begin
 
     return 1;
 end;
-$$ language plpgsql security definer;
+$$ language plpgsql security definer set search_path = pg_catalog, pg_temp;
 
 
 
